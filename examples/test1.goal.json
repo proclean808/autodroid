@@ -1,0 +1,5 @@
+{
+  "id": "test1",
+  "source": "manual",
+  "goal": "Return a short safe plan to write one line to workspace/INVENTORY.txt. Do not claim the file was written."
+}

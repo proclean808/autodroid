@@ -1,0 +1,8 @@
+{
+  "workspace_root": "~/autodroid/workspace",
+  "allow_network": false,
+  "allow_shell": false,
+  "blocked_apps": ["banking", "authenticator", "wallet"],
+  "require_confirm": ["send_message", "purchase", "external_write"],
+  "max_steps": 20
+}
