@@ -1,0 +1,35 @@
+{
+  "schema": "autodroid.app-document.v1",
+  "app_id": "com.android.calendar",
+  "version": "unknown",
+  "elements": [
+    {
+      "id": "calendar.create_event",
+      "actions": ["tap"],
+      "impact": "none",
+      "selectors": [
+        {"kind": "resource_id", "value": "com.android.calendar:id/floating_action_button"},
+        {"kind": "content_description", "value": "Create event"}
+      ]
+    },
+    {
+      "id": "event.title",
+      "actions": ["tap", "input_text", "assert_text"],
+      "impact": "none",
+      "selectors": [
+        {"kind": "resource_id", "value": "com.android.calendar:id/title"},
+        {"kind": "text", "value": "Add title"}
+      ]
+    },
+    {
+      "id": "event.save",
+      "actions": ["tap"],
+      "impact": "external_write",
+      "selectors": [
+        {"kind": "resource_id", "value": "com.android.calendar:id/save"},
+        {"kind": "text", "value": "Save"}
+      ]
+    }
+  ]
+}
+
