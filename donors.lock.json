@@ -1,0 +1,19 @@
+{
+  "schema": "autodroid.donor-lock.v1",
+  "generated_at": "2026-09-04",
+  "donors": [
+    {
+      "name": "AutoDroid-V2",
+      "repository": "https://github.com/MobileLLM/AutoDroid-V2",
+      "commit": "b1a02a52a6c94b96f63016ac12d3a4ab6a410b8e",
+      "usage": "clean-room architecture reference only; repository reuse license unresolved"
+    },
+    {
+      "name": "ClosePaw",
+      "repository": "https://github.com/imoonkey/closepaw",
+      "commit": "75dae2653f5a6b25d5df51ee7008b0f830de1536",
+      "usage": "native executor contract reference; Apache-2.0"
+    }
+  ]
+}
+
