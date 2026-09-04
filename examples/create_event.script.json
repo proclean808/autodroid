@@ -1,0 +1,12 @@
+{
+  "schema": "autodroid.proposed-script.v1",
+  "goal_id": "calendar-demo-001",
+  "app_id": "com.android.calendar",
+  "goal": "Create a calendar event titled Architecture review",
+  "steps": [
+    {"action": "tap", "target": "calendar.create_event"},
+    {"action": "input_text", "target": "event.title", "args": {"text": "Architecture review"}},
+    {"action": "tap", "target": "event.save", "postconditions": ["event appears in calendar"]}
+  ]
+}
+
