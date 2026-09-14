@@ -31,7 +31,7 @@ The outer repository stores Git pointers, configuration, and receipts. Every chi
 This authenticated one-liner installs the container/native launcher, creates the missing private proclean808/mono-repo parent, discovers the account's non-archived non-fork repositories, adds them as children, commits, pushes, and writes a verification receipt:
 
 ~~~bash
-AUTODROID_OWNER=proclean808 gh api -H "Accept: application/vnd.github.raw+json" repos/proclean808/autodroid/contents/install-crossrepo.sh | bash
+gh api -H "Accept: application/vnd.github.raw+json" repos/proclean808/autodroid/contents/install-crossrepo.sh | AUTODROID_OWNER=proclean808 bash
 ~~~
 
 The source repository is private, so the one-liner uses the authenticated GitHub CLI instead of placing a personal token in shell history.
