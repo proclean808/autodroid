@@ -1,0 +1,9 @@
+services:
+  crossrepo:
+    build: .
+    image: autodroid-crossrepo:local
+    environment:
+      AUTODROID_CROSSREPO_ROOT: /data
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?set GITHUB_TOKEN or use the installed launcher}
+    volumes:
+      - ${AUTODROID_MONO_ROOT:-${HOME}/mono-repo}:/data

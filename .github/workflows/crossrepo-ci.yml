@@ -1,0 +1,19 @@
+name: Cross-Repo CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m py_compile bin/worker.py bin/crossrepo.py
+      - run: python -m unittest discover -s tests -v
+      - run: bash -n install-autodroid-worker.sh install-crossrepo.sh bin/git-askpass.sh
+      - run: docker build -t autodroid-crossrepo:test .
