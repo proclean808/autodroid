@@ -1,0 +1,9 @@
+{
+  "root": "~/mono-repo",
+  "owner": "proclean808",
+  "parent_repo": "mono-repo",
+  "transport": "https",
+  "exclude": ["autodroid", "mono-repo"],
+  "include_forks": false,
+  "include_archived": false
+}
