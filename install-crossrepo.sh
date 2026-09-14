@@ -35,7 +35,7 @@ if [ -n "$runtime" ]; then
   {
     printf '%s\n' '#!/usr/bin/env bash' 'set -Eeuo pipefail'
     printf 'runtime=%q\nimage=%q\nroot=%q\n' "$runtime" "$IMAGE" "$MONO_ROOT"
-    printf '%s\n' 'mkdir -p "$root"'       'token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"'       'if [ -z "$token" ]; then token="$(gh auth token)"; fi'       'exec "$runtime" run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp -e GITHUB_TOKEN="$token" -e AUTODROID_CROSSREPO_ROOT=/data -v "$root:/data" "$image" "$@"'
+    printf '%s\n' 'mkdir -p "$root"'       'token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"'       'if [ -z "$token" ]; then token="$(gh auth token)"; fi'       'tty=()'       'if [ -t 0 ] && [ -t 1 ]; then tty=(-it); fi'       'exec "$runtime" run --rm "${tty[@]}" --user "$(id -u):$(id -g)" -e HOME=/tmp -e GITHUB_TOKEN="$token" -e AUTODROID_CROSSREPO_ROOT=/data -v "$root:/data" "$image" "$@"'
   } > "$launcher"
   chmod 700 "$launcher"
   pass "container image $IMAGE"
